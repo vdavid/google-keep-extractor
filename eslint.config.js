@@ -11,7 +11,7 @@ export default [
     },
     js.configs.recommended,
     prettierConfig,
-    ...tseslint.configs.strictTypeChecked.map(config => ({
+    ...tseslint.configs.strictTypeChecked.map((config) => ({
         ...config,
         files: ['**/*.{ts,tsx}'],
     })),
@@ -55,14 +55,7 @@ export default [
             'import/order': [
                 'error',
                 {
-                    groups: [
-                        'builtin',
-                        'external',
-                        'internal',
-                        'parent',
-                        'sibling',
-                        'index',
-                    ],
+                    groups: ['builtin', 'external', 'internal', 'parent', 'sibling', 'index'],
                     'newlines-between': 'always',
                     alphabetize: {
                         order: 'asc',

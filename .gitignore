@@ -1,3 +1,11 @@
+# Ignore IDE specific files
 /.idea
 
+# Ignore NPM packages
+node_modules
+
+# Ignore data folder
 /data
+
+# Ignore build output
+/dist
