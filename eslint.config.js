@@ -51,6 +51,7 @@ export default [
             '@typescript-eslint/require-await': 'error',
             '@typescript-eslint/no-explicit-any': 'error',
             'no-console': 'warn',
+            'prefer-const': 'error',
             // Prettier handles "quotes", "jsx-quotes", "indent", "semi", and "comma-dangle".
             'import/order': [
                 'error',

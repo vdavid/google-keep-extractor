@@ -14,6 +14,7 @@
         "format": "prettier --write ."
     },
     "dependencies": {
+        "@types/jsdom": "^27.0.0",
         "turndown": "^7.2.2"
     },
     "devDependencies": {
@@ -31,6 +32,6 @@
         "typescript": "^5.9.3",
         "typescript-eslint": "^8.48.0",
         "vite": "^7.2.4",
-        "vitest": "^4.0.13"
+        "vitest": "^4.0.14"
     }
 }

@@ -1,30 +1,28 @@
 # Google Keep to Markdown extractor
 
-A lightweight Chrome extension that scrapes specific Google Keep notes and converts them into a
-clean Markdown block copied to your clipboard.
+A lightweight Chrome extension that scrapes specific Google Keep notes and converts them into a clean Markdown block
+copied to your clipboard.
 
 ## Overview
 
-Google Keep has no public API, making it difficult to export data programmatically. This extension
-solves that problem by running locally in the browser to scrape the DOM.
+Google Keep has no public API, making it difficult to export data programmatically. This extension solves that problem
+by running locally in the browser to scrape the DOM.
 
 It is designed for a specific workflow: The "Blue Note" export.
 
-It filters the visible notes for a specific background color (blue), parses their content (including
-dates and links), and formats them into a single Markdown text ready for pasting into other tools
-like Obsidian or Notion.
+It filters the visible notes for a specific background color (blue), parses their content (including dates and links),
+and formats them into a single Markdown text ready for pasting into other tools like Obsidian or Notion.
 
 **Design constraints:**
 
-- **Zero network activity:** It does not fetch data or send data anywhere. It only reads what is
-  currently rendered on the screen.
-- **DOM-based scraping:** It relies on window.getComputedStyle and semantic HTML structure
-  (role="textbox") rather than fragile, obfuscated class names.
+- **Zero network activity:** It does not fetch data or send data anywhere. It only reads what is currently rendered on
+  the screen.
+- **DOM-based scraping:** It relies on window.getComputedStyle and semantic HTML structure (role="textbox") rather than
+  fragile, obfuscated class names.
 
 ## Installation (local)
 
-Since this is for personal use, it is not hosted on the Chrome Web Store. You must install it in
-"Developer Mode."
+Since this is for personal use, it is not hosted on the Chrome Web Store. You must install it in "Developer Mode."
 
 1. **Clone the repo:**
 
@@ -55,12 +53,12 @@ Since this is for personal use, it is not hosted on the Chrome Web Store. You mu
 
 This project uses **TypeScript** for type safety and **Vite** for a modern, instant build process.
 
-- **Build tool:** [Vite](https://vitejs.dev/) + [@crxjs/vite-plugin](https://crxjs.dev/vite-plugin)
-  (for Hot Module Replacement in extensions).
-- **HTML to Markdown:** [Turndown](https://github.com/mixmark-io/turndown) (handles links, bolding,
-  and list sanitization).
-- **Testing:** [Vitest](https://vitest.dev/) + **JSDOM** (for testing the parser logic against HTML
-  fixtures without a browser).
+- **Build tool:** [Vite](https://vitejs.dev/) + [@crxjs/vite-plugin](https://crxjs.dev/vite-plugin) (for Hot Module
+  Replacement in extensions).
+- **HTML to Markdown:** [Turndown](https://github.com/mixmark-io/turndown) (handles links, bolding, and list
+  sanitization).
+- **Testing:** [Vitest](https://vitest.dev/) + **JSDOM** (for testing the parser logic against HTML fixtures without a
+  browser).
 
 ## Usage
 
