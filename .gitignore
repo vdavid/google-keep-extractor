@@ -4,8 +4,5 @@
 # Ignore NPM packages
 node_modules
 
-# Ignore data folder
-/data
-
 # Ignore build output
 /dist

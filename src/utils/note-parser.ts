@@ -1,5 +1,6 @@
 import TurndownService from 'turndown'
 
+import { isBlueBackgroundColor } from './blue-note-detector'
 import { parseKeepDate } from './date-parser'
 
 /**
@@ -14,6 +15,8 @@ export interface KeepNote {
     createdDate: string
     /** ISO format (YYYY-MM-DD) */
     editedDate: string
+    /** Whether the note has a blue background (#284255) */
+    isBlue: boolean
 }
 
 const turndownService = new TurndownService({
@@ -26,7 +29,7 @@ export function extractNoteData(document: Document): KeepNote[] {
     const pinButtons = document.querySelectorAll('div[role="button"][data-tooltip-text="Pin note"]')
 
     return Array.from(pinButtons)
-        .map((button) => button.parentElement)
+        .map((button) => button.parentElement?.parentElement)
         .filter((parent): parent is HTMLElement => parent !== null)
         .map((note) => extractSingleNoteData(note))
 }
@@ -43,12 +46,14 @@ export function extractSingleNoteData(element: HTMLElement): KeepNote {
 
     const bodyMarkdown = extractBodyToMarkdown(element)
     const { createdDate, editedDate } = extractDates(element)
+    const isBlue = detectBlueNote(element)
 
     return {
         title: title || 'Untitled',
         body: bodyMarkdown,
         createdDate,
         editedDate,
+        isBlue,
     }
 }
 
@@ -79,10 +84,30 @@ function extractBodyToMarkdown(element: HTMLElement): string {
         titleElement.remove()
     }
 
-    // Remove metadata elements (date information and buttons)
-    const allElements = clone.querySelectorAll('[data-tooltip-text], [aria-label], [role="button"]')
+    // Remove buttons that have no accessibility labels - these are UI chrome (Close, toolbar buttons)
+    // Buttons with tooltips or aria-labels are kept because they're accessible
+    const allButtons = clone.querySelectorAll('[role="button"]')
+    for (const btn of allButtons) {
+        const tooltip = btn.getAttribute('data-tooltip-text')
+        const label = btn.getAttribute('aria-label')
+        if (!tooltip && !label) {
+            btn.remove()
+        }
+    }
+
+    // Remove metadata elements (date information and buttons with tooltips/labels)
+    const allElements = clone.querySelectorAll('[data-tooltip-text], [aria-label]')
     for (const el of allElements) {
-        if (isMetadataElement(el)) {
+        const tooltip = el.getAttribute('data-tooltip-text') || ''
+        const ariaLabel = el.getAttribute('aria-label') || ''
+        const text = el.textContent || ''
+
+        const metadataKeywords = ['Created', 'Edited', 'Pin', 'Remove', 'Delete']
+        const hasMetadataKeyword =
+            metadataKeywords.some((keyword) => tooltip.includes(keyword) || ariaLabel.includes(keyword)) ||
+            /(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/i.test(text)
+
+        if (hasMetadataKeyword) {
             el.remove()
         }
     }
@@ -159,4 +184,45 @@ function extractDates(element: HTMLElement): {
         createdDate: dates.createdDate || '',
         editedDate: dates.editedDate || '',
     }
+}
+
+/** Detects if a note has a blue background. */
+function detectBlueNote(element: HTMLElement): boolean {
+    // Get the window object that owns this element (works in both browser and JSDOM)
+    const win = element.ownerDocument.defaultView || window
+
+    // Check if the container itself has the blue background
+    const containerBg = win.getComputedStyle(element).backgroundColor
+    if (isBlueBackgroundColor(containerBg)) {
+        return true
+    }
+
+    // Check the first child in case the background is on a child element
+    const firstChild = element.firstElementChild
+    if (firstChild instanceof HTMLElement) {
+        const childBg = win.getComputedStyle(firstChild).backgroundColor
+        if (isBlueBackgroundColor(childBg)) {
+            return true
+        }
+    }
+
+    // Check the parent element (in case the background is on the wrapper)
+    const parent = element.parentElement
+    if (parent instanceof HTMLElement) {
+        const parentBg = win.getComputedStyle(parent).backgroundColor
+        if (isBlueBackgroundColor(parentBg)) {
+            return true
+        }
+
+        // Check the parent's parent as well (nested wrapper case)
+        const grandparent = parent.parentElement
+        if (grandparent instanceof HTMLElement) {
+            const grandparentBg = win.getComputedStyle(grandparent).backgroundColor
+            if (isBlueBackgroundColor(grandparentBg)) {
+                return true
+            }
+        }
+    }
+
+    return false
 }

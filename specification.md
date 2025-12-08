@@ -159,12 +159,12 @@ constantly.
 
 ### Phase 3: The filter (DOM interaction)
 
-- [ ] Create content.ts.
-- [ ] Implement findBlueNotes():
+- [x] Create content.ts.
+- [x] Implement findBlueNotes():
     - document.querySelectorAll('div[role="button"]') (or similar broad selector).
     - Loop through results.
     - Check window.getComputedStyle(el).backgroundColor === 'rgb(40, 66, 85)'.
-- [ ] console.log the number of found notes to verify it works on the real site.
+- [x] console.log the number of found notes to verify it works on the real site.
 
 ### Phase 4: Integration
 
