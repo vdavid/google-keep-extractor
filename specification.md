@@ -168,10 +168,10 @@ constantly.
 
 ### Phase 4: Integration
 
-- [ ] Wire up popup.html button to send a message scrape_notes to the active tab.
-- [ ] In content.ts, listen for the message.
-- [ ] On signal: Find notes -> Parse notes -> Join with --- -> navigator.clipboard.writeText(...).
-- [ ] Alert the user: alert(notes.length + " notes copied!").
+- [x] Wire up popup.html button to send a message scrape_notes to the active tab.
+- [x] In content.ts, listen for the message.
+- [x] On signal: Find notes -> Parse notes -> Join with --- -> navigator.clipboard.writeText(...).
+- [x] Alert the user: alert(notes.length + " notes copied!").
 
 ## 8. Important guardrails for junior dev
 

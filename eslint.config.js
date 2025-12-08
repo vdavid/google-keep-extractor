@@ -7,7 +7,7 @@ import importPlugin from 'eslint-plugin-import'
 
 export default [
     {
-        ignores: ['dist'],
+        ignores: ['dist', 'e2e', 'playwright.config.ts', 'scripts/**/*.ts', 'scripts/**/*.js'],
     },
     js.configs.recommended,
     prettierConfig,

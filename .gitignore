@@ -6,3 +6,8 @@ node_modules
 
 # Ignore build output
 /dist
+
+# Ignore test output
+/test-results
+/playwright-report
+/temp.md

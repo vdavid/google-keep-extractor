@@ -1,12 +1,18 @@
 {
     "manifest_version": 3,
-    "name": "Google Keep to Markdown extractor",
+    "name": "Google Keep extractor",
     "version": "0.1.0",
-    "description": "Scrapes specific Google Keep notes and converts them into Markdown",
+    "description": "Scrapes Google Keep notes and converts them to Markdown",
     "permissions": ["activeTab", "scripting"],
     "action": {
         "default_popup": "src/popup.html",
-        "default_title": "Export blue notes"
+        "default_title": "Export blue notes",
+        "default_icons": {
+            "128": "src/assets/keep-blue.png"
+        }
+    },
+    "icons": {
+        "128": "src/assets/keep-blue.png"
     },
     "content_scripts": [
         {

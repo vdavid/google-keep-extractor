@@ -57,23 +57,6 @@ export function extractSingleNoteData(element: HTMLElement): KeepNote {
     }
 }
 
-/** Checks if an element is metadata or a UI button that should be removed from the note body. */
-function isMetadataElement(el: Element): boolean {
-    const tooltip = el.getAttribute('data-tooltip-text') || ''
-    const ariaLabel = el.getAttribute('aria-label') || ''
-    const text = el.textContent || ''
-    const role = el.getAttribute('role')
-
-    const metadataKeywords = ['Created', 'Edited', 'Pin', 'Remove', 'Delete']
-    const hasMetadataKeyword =
-        metadataKeywords.some((keyword) => tooltip.includes(keyword) || ariaLabel.includes(keyword)) ||
-        /(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/i.test(text)
-
-    const isButton = role === 'button' && !!(tooltip || ariaLabel)
-
-    return hasMetadataKeyword || isButton
-}
-
 function extractBodyToMarkdown(element: HTMLElement): string {
     // Clone the element to avoid modifying the original
     const clone = element.cloneNode(true) as HTMLElement
