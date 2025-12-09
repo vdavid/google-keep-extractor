@@ -3,6 +3,7 @@
  * Manages color selection UI and note scraping.
  */
 
+import './styles.css'
 import { loadSelectedColors, saveSelectedColors } from './utils/color-storage'
 
 interface ScrapeResponse {

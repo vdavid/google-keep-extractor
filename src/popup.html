@@ -1,200 +1,29 @@
 <!doctype html>
-<html lang="en" style="color-scheme: light dark">
+<html lang="en">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Google Keep to Markdown</title>
-        <style>
-            * {
-                margin: 0;
-                padding: 0;
-                box-sizing: border-box;
-            }
-
-            @media (prefers-color-scheme: dark) {
-                body {
-                    background-color: #202124;
-                    color: #e8eaed;
-                }
-
-                h1 {
-                    color: #e8eaed;
-                }
-
-                .help-text {
-                    color: #9aa0a6;
-                }
-
-                #export-button {
-                    background-color: #3c4043;
-                    color: #8ab4f8;
-                }
-
-                #export-button:hover {
-                    background-color: #4a4f54;
-                }
-
-                #export-button:active {
-                    background-color: #565c63;
-                }
-
-                .preview-text {
-                    color: #5f6368;
-                }
-
-                p {
-                    color: #9aa0a6;
-                }
-            }
-
-            body {
-                width: fit-content;
-                max-width: 400px;
-                padding: 16px;
-                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-                background-color: #f5f5f5;
-            }
-
-            h1 {
-                font-size: 16px;
-                font-weight: 600;
-                margin-bottom: 16px;
-                color: #202124;
-            }
-
-            .help-text {
-                font-size: 12px;
-                color: #5f6368;
-                margin-bottom: 12px;
-                line-height: 1.4;
-            }
-
-            .color-grid {
-                display: grid;
-                grid-template-columns: repeat(4, 1fr);
-                gap: 8px;
-                margin-bottom: 16px;
-                width: fit-content;
-            }
-
-            .no-selection-note {
-                font-size: 12px;
-                color: #5f6368;
-                margin-bottom: 16px;
-                padding: 8px;
-                display: none;
-            }
-
-            @media (prefers-color-scheme: dark) {
-            }
-
-            .color-button {
-                width: 32px;
-                height: 32px;
-                border-radius: 50%;
-                border: 2px solid transparent;
-                cursor: pointer;
-                transition:
-                    transform 0.2s,
-                    border-color 0.2s;
-                position: relative;
-            }
-
-            .color-button:hover {
-                transform: scale(1.1);
-            }
-
-            .color-button[data-selected='true'] {
-                border-color: rgb(161, 66, 244);
-                transform: scale(1.15);
-            }
-
-            .color-button[data-light='true']:hover {
-                border-color: #000;
-            }
-
-            .color-button[data-light='false']:hover {
-                border-color: #fff;
-            }
-
-            .color-button.default-color {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                background-color: #f5f5f5 !important;
-            }
-
-            .color-button.default-color svg {
-                width: 20px;
-                height: 20px;
-                stroke: #5f6368;
-                fill: none;
-                stroke-width: 2;
-            }
-
-            .preview-text {
-                font-size: 12px;
-                color: #9aa0a6;
-                margin-bottom: 16px;
-                text-align: center;
-            }
-
-            #export-button {
-                width: 100%;
-                padding: 10px 16px;
-                background-color: #1f73e6;
-                color: white;
-                border: none;
-                border-radius: 4px;
-                font-size: 14px;
-                font-weight: 500;
-                cursor: pointer;
-                transition: background-color 0.2s;
-            }
-
-            #export-button:hover {
-                background-color: #1765cc;
-            }
-
-            #export-button:active {
-                background-color: #1554a8;
-            }
-
-            .button-icon {
-                width: 20px;
-                height: 20px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-            }
-
-            .button-icon svg {
-                width: 100%;
-                height: 100%;
-                fill: white;
-            }
-
-            p {
-                font-size: 12px;
-                color: #5f6368;
-                margin-top: 12px;
-                line-height: 1.4;
-            }
-        </style>
+        <link rel="stylesheet" href="./styles.css" />
     </head>
-    <body>
-        <h1>Keep to Markdown</h1>
+    <body class="w-fit max-w-sm p-4 bg-white text-neutral-800 dark:bg-keep-bg-dark dark:text-keep-text-dark">
+        <h1 class="text-base font-semibold mb-4 text-neutral-800 dark:text-keep-text-dark">Keep to Markdown</h1>
 
-        <div id="wrong-page" style="display: none; padding: 16px; text-align: center">
-            <p style="margin: 0">This extension only works on <strong>keep.google.com</strong></p>
+        <div id="wrong-page" class="hidden p-4 text-center">
+            <p class="m-0">
+                This extension only works on
+                <strong>keep.google.com</strong>
+            </p>
         </div>
 
         <div id="main-content">
-            <div class="help-text">Select which colors to extract:</div>
+            <div class="text-xs text-neutral-700 dark:text-keep-secondary-dark mb-3 leading-relaxed">
+                Select which colors to extract:
+            </div>
 
-            <div class="color-grid" id="color-grid">
+            <div class="grid grid-cols-4 gap-2 mb-4 w-fit" id="color-grid">
                 <button
-                    class="color-button default-color"
+                    class="color-button default-color w-8 h-8 rounded-full border-2 border-transparent cursor-pointer transition-transform duration-200 flex items-center justify-center relative hover:border-black dark:hover:border-white bg-neutral-100 dark:bg-neutral-200"
                     data-color="Default"
                     aria-label="Default"
                     title="Default"
@@ -207,7 +36,7 @@
                     </svg>
                 </button>
                 <button
-                    class="color-button"
+                    class="color-button w-8 h-8 rounded-full border-2 border-transparent cursor-pointer transition-transform duration-200 hover:scale-110 dark:hover:border-white"
                     data-color="Coral"
                     aria-label="Coral"
                     title="Coral"
@@ -215,7 +44,7 @@
                     style="background-color: #faafa8"
                 ></button>
                 <button
-                    class="color-button"
+                    class="color-button w-8 h-8 rounded-full border-2 border-transparent cursor-pointer transition-transform duration-200 hover:scale-110 dark:hover:border-white"
                     data-color="Peach"
                     aria-label="Peach"
                     title="Peach"
@@ -223,7 +52,7 @@
                     style="background-color: #f39f76"
                 ></button>
                 <button
-                    class="color-button"
+                    class="color-button w-8 h-8 rounded-full border-2 border-transparent cursor-pointer transition-transform duration-200 hover:scale-110 dark:hover:border-white"
                     data-color="Sand"
                     aria-label="Sand"
                     title="Sand"
@@ -231,7 +60,7 @@
                     style="background-color: #fff8b8"
                 ></button>
                 <button
-                    class="color-button"
+                    class="color-button w-8 h-8 rounded-full border-2 border-transparent cursor-pointer transition-transform duration-200 hover:scale-110 dark:hover:border-white"
                     data-color="Mint"
                     aria-label="Mint"
                     title="Mint"
@@ -239,7 +68,7 @@
                     style="background-color: #e2f6d3"
                 ></button>
                 <button
-                    class="color-button"
+                    class="color-button w-8 h-8 rounded-full border-2 border-transparent cursor-pointer transition-transform duration-200 hover:scale-110 dark:hover:border-white"
                     data-color="Sage"
                     aria-label="Sage"
                     title="Sage"
@@ -247,7 +76,7 @@
                     style="background-color: #b4ddd3"
                 ></button>
                 <button
-                    class="color-button"
+                    class="color-button w-8 h-8 rounded-full border-2 border-transparent cursor-pointer transition-transform duration-200 hover:scale-110 dark:hover:border-white"
                     data-color="Fog"
                     aria-label="Fog"
                     title="Fog"
@@ -255,7 +84,7 @@
                     style="background-color: #d4e4ed"
                 ></button>
                 <button
-                    class="color-button"
+                    class="color-button w-8 h-8 rounded-full border-2 border-transparent cursor-pointer transition-transform duration-200 hover:scale-110 dark:hover:border-white"
                     data-color="Storm"
                     aria-label="Storm"
                     title="Storm"
@@ -263,7 +92,7 @@
                     style="background-color: #aeccdc"
                 ></button>
                 <button
-                    class="color-button"
+                    class="color-button w-8 h-8 rounded-full border-2 border-transparent cursor-pointer transition-transform duration-200 hover:scale-110 dark:hover:border-white"
                     data-color="Dusk"
                     aria-label="Dusk"
                     title="Dusk"
@@ -271,7 +100,7 @@
                     style="background-color: #d3bfdb"
                 ></button>
                 <button
-                    class="color-button"
+                    class="color-button w-8 h-8 rounded-full border-2 border-transparent cursor-pointer transition-transform duration-200 hover:scale-110 dark:hover:border-white"
                     data-color="Blossom"
                     aria-label="Blossom"
                     title="Blossom"
@@ -279,7 +108,7 @@
                     style="background-color: #f6e2dd"
                 ></button>
                 <button
-                    class="color-button"
+                    class="color-button w-8 h-8 rounded-full border-2 border-transparent cursor-pointer transition-transform duration-200 hover:scale-110 dark:hover:border-white"
                     data-color="Clay"
                     aria-label="Clay"
                     title="Clay"
@@ -287,7 +116,7 @@
                     style="background-color: #e9e3d4"
                 ></button>
                 <button
-                    class="color-button"
+                    class="color-button w-8 h-8 rounded-full border-2 border-transparent cursor-pointer transition-transform duration-200 hover:scale-110 dark:hover:border-white"
                     data-color="Chalk"
                     aria-label="Chalk"
                     title="Chalk"
@@ -296,13 +125,24 @@
                 ></button>
             </div>
 
-            <div class="no-selection-note" id="no-selection-note">No colors selected. We'll export all notes.</div>
+            <div class="hidden text-xs text-neutral-700 dark:text-keep-secondary-dark mb-4 p-2" id="no-selection-note">
+                No colors selected. We'll export all notes.
+            </div>
 
-            <div class="preview-text" id="preview-text">0 notes found</div>
+            <div class="text-xs text-neutral-600 dark:text-keep-border-dark mb-4 text-center" id="preview-text">
+                0 notes found
+            </div>
 
-            <button id="export-button">Export notes</button>
+            <button
+                id="export-button"
+                class="w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 dark:bg-keep-hover-dark dark:hover:bg-keep-hover-light-dark dark:active:bg-keep-active-dark text-white dark:text-blue-400 border-none rounded font-medium text-sm cursor-pointer transition-colors duration-200"
+            >
+                Export notes
+            </button>
 
-            <p>Click to scrape notes with your selected colors and copy as Markdown to your clipboard.</p>
+            <p class="text-xs text-neutral-600 dark:text-keep-secondary-dark mt-3 leading-relaxed">
+                Click to scrape notes with your selected colors and copy as Markdown to your clipboard.
+            </p>
         </div>
 
         <script type="module" src="./popup.ts"></script>
