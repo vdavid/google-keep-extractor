@@ -1,14 +1,18 @@
 # Project overview
 
-This project is "Google Keep to Markdown extractor", a lightweight Chrome extension that scrapes specific Google Keep notes and converts them into a clean Markdown block copied to the clipboard.
+This project is "Google Keep to Markdown extractor", a lightweight Chrome extension that scrapes specific Google Keep
+notes and converts them into a clean Markdown block copied to the clipboard.
 
 ## Tech stack
 
 This project uses **TypeScript** for type safety and **Vite** for a modern, instant build process.
 
-- **Build tool:** [Vite](https://vitejs.dev/) + [@crxjs/vite-plugin](https://crxjs.dev/vite-plugin) (for Hot Module Replacement in extensions).
-- **HTML to Markdown:** [Turndown](https://github.com/mixmark-io/turndown) (handles links, bolding, and list sanitization).
-- **Testing:** [Vitest](https://vitest.dev/) + **JSDOM** (for testing the parser logic against HTML fixtures without a browser).
+- **Build tool:** [Vite](https://vitejs.dev/) + [@crxjs/vite-plugin](https://crxjs.dev/vite-plugin) (for Hot Module
+  Replacement in extensions).
+- **HTML to Markdown:** [Turndown](https://github.com/mixmark-io/turndown) (handles links, bolding, and list
+  sanitization).
+- **Testing:** [Vitest](https://vitest.dev/) + **JSDOM** (for testing the parser logic against HTML fixtures without a
+  browser).
 
 ## Dev process
 
@@ -18,8 +22,10 @@ Always follow this process when developing in this project:
 2. Do the changes in small iterations. Adhere to the [style guide](docs/style-guide.md).
 3. Use `pnpm format`, `pnpm lint`, and `pnpm test` to check that everything is up to standards.
 4. Add tests for new code. Think about unit and integration tests.
-5. If you added new patterns, external deps, or made architectural changes, update the related docs. Even consider updating `AGENTS.md` (incl. this very process) to keep the next agent's work streamlined.
-6. Before you call it done, reflect on the diff of your changes and make sure all changes are actually needed. Revert unneeded changes. Simplify.
+5. If you added new patterns, external deps, or made architectural changes, update the related docs. Even consider
+   updating `AGENTS.md` (incl. this very process) to keep the next agent's work streamlined.
+6. Before you call it done, reflect on the diff of your changes and make sure all changes are actually needed. Revert
+   unneeded changes. Simplify.
 7. Suggest a commit message, in the format seen in the [style guide](docs/style-guide.md).
 
 Always keep the dev process and style guide in mind.

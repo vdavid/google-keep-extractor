@@ -52,7 +52,7 @@ describe('Note parsing with real Google Keep HTML', () => {
         expect(note).toHaveProperty('body')
         expect(note).toHaveProperty('createdDate')
         expect(note).toHaveProperty('editedDate')
-        expect(note).toHaveProperty('isBlue')
+        expect(note).toHaveProperty('color')
 
         // Title should have a value (defaults to "Untitled")
         expect(note.title).toMatch(/\S/)
@@ -62,26 +62,26 @@ describe('Note parsing with real Google Keep HTML', () => {
         expect(typeof note.editedDate).toBe('string')
     })
 
-    it('should detect blue notes', () => {
+    it('should detect note colors', () => {
         const noteElements = document.querySelectorAll('div[role="button"]')
         const notes = Array.from(noteElements)
             .slice(0, 5) // Check first 5 notes for efficiency
             .map((el) => extractSingleNoteData(el as HTMLElement))
 
-        // At least check that the field exists and is a boolean
+        // At least check that the color field exists and has a name
         for (const note of notes) {
-            expect(typeof note.isBlue).toBe('boolean')
+            expect(typeof note.color.name).toBe('string')
+            expect(note.color.name.length).toBeGreaterThan(0)
         }
     })
 
     it('should format notes as markdown', () => {
         const noteElements = document.querySelectorAll('div[role="button"]')
         const allNotes = Array.from(noteElements)
-            .slice(0, 10) // Check first 10 notes
+            .slice(0, 10) // Check the first 10 notes
             .map((el) => extractSingleNoteData(el as HTMLElement))
 
-        // Just format all notes (with or without blue background)
-        // The important part is that formatting works, not that all are blue
+        // Format all notes
         const notes = allNotes.length > 0 ? allNotes.slice(0, 3) : []
 
         if (notes.length > 0) {

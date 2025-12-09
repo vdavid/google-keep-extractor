@@ -297,12 +297,12 @@ describe('extractNoteData', () => {
 
             expect(noteContainers.length).toBeGreaterThan(0)
 
-            // Parse notes and count blue ones
+            // Parse notes and count storm ones
             const notes = noteContainers.map((container) => extractSingleNoteData(container))
-            const blueNotes = notes.filter((note) => note.isBlue)
+            const stormNotes = notes.filter((note) => note.color.name === 'Storm')
 
             expect(notes.length).toBe(48)
-            expect(blueNotes.length).toBe(23)
+            expect(stormNotes.length).toBe(23)
         })
     })
 })

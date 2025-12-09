@@ -1,6 +1,7 @@
 # Google Keep to Markdown extractor
 
-A lightweight Chrome extension that scrapes specific Google Keep notes and converts them into a clean Markdown block copied to your clipboard.
+A lightweight Chrome extension that scrapes specific Google Keep notes and converts them into a clean Markdown block
+copied to your clipboard.
 
 ## Overview
 
@@ -8,14 +9,15 @@ A lightweight Chrome extension that scrapes specific Google Keep notes and conve
 
 **Solution:** This extension! It runs in the browser and scrapes the DOM.
 
-It is designed for a specific workflow: The "Blue Note" export.
-
-It filters the visible notes for a specific background color (blue), parses their content (including dates and links), and formats them into a single Markdown text ready for pasting into other tools like Obsidian or Notion.
+It parses the content of notes and their creation + last modification dates, and formats them into a single Markdown
+text ready for pasting into other tools like Obsidian or Notion.
 
 **Design constraints:**
 
-- **Zero network activity:** It does not fetch data or send data anywhere. It only reads what is currently rendered on the screen.
-- **DOM-based scraping:** It relies on window.getComputedStyle and semantic HTML structure (role="textbox") rather than fragile, obfuscated class names.
+- **Zero network activity:** It does not fetch data or send data anywhere. It only reads what is currently rendered on
+  the screen.
+- **DOM-based scraping:** It relies on window.getComputedStyle and semantic HTML structure (role="textbox") rather than
+  fragile, obfuscated class names.
 
 ## Installation (local)
 
@@ -26,20 +28,19 @@ Since this is for personal use, it is not hosted on the Chrome Web Store. You mu
 3. `pnpm install` to install dependencies
 4. `pnpm run build` to build the extension
 5. Load into Chrome:
-   - Open Chrome and go to [chrome://extensions](chrome://extensions).
-   - Toggle **Developer mode** in the top right.
-   - Click **Load unpacked** (top left).
-   - Select the `dist` folder
+    - Open Chrome and go to [chrome://extensions](chrome://extensions).
+    - Toggle **Developer mode** in the top right.
+    - Click **Load unpacked** (top left).
+    - Select the `dist` folder
 
 ## Usage
 
 1. Go to [keep.google.com](https://keep.google.com).
-2. Color the notes you want to export "Storm" blue.
-3. Scroll down until all your "Blue" notes are visible. This loads them into the browser.
-4. Click the extension icon in the toolbar.
-5. Click **"Scrape blue notes"**.
-6. Accept the browser permission if asked (Clipboard write).
-7. The result is now in your clipboard!
+2. Scroll down until all your notes are visible. This loads them into the browser.
+3. Click the extension icon in the toolbar.
+4. Click **"Export notes"**.
+5. Accept the browser permission if asked (Clipboard write).
+6. The result is now in your clipboard!
 
 **Output Format:**
 

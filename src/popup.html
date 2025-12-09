@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" style="color-scheme: light dark">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,18 +11,132 @@
                 box-sizing: border-box;
             }
 
+            @media (prefers-color-scheme: dark) {
+                body {
+                    background-color: #202124;
+                    color: #e8eaed;
+                }
+
+                h1 {
+                    color: #e8eaed;
+                }
+
+                .help-text {
+                    color: #9aa0a6;
+                }
+
+                #export-button {
+                    background-color: #3c4043;
+                    color: #8ab4f8;
+                }
+
+                #export-button:hover {
+                    background-color: #4a4f54;
+                }
+
+                #export-button:active {
+                    background-color: #565c63;
+                }
+
+                .preview-text {
+                    color: #5f6368;
+                }
+
+                p {
+                    color: #9aa0a6;
+                }
+            }
+
             body {
-                width: 250px;
+                width: fit-content;
+                max-width: 400px;
                 padding: 16px;
                 font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
                 background-color: #f5f5f5;
             }
 
             h1 {
-                font-size: 14px;
+                font-size: 16px;
                 font-weight: 600;
-                margin-bottom: 12px;
+                margin-bottom: 16px;
                 color: #202124;
+            }
+
+            .help-text {
+                font-size: 12px;
+                color: #5f6368;
+                margin-bottom: 12px;
+                line-height: 1.4;
+            }
+
+            .color-grid {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 8px;
+                margin-bottom: 16px;
+                width: fit-content;
+            }
+
+            .no-selection-note {
+                font-size: 12px;
+                color: #5f6368;
+                margin-bottom: 16px;
+                padding: 8px;
+                display: none;
+            }
+
+            @media (prefers-color-scheme: dark) {
+            }
+
+            .color-button {
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                border: 2px solid transparent;
+                cursor: pointer;
+                transition:
+                    transform 0.2s,
+                    border-color 0.2s;
+                position: relative;
+            }
+
+            .color-button:hover {
+                transform: scale(1.1);
+            }
+
+            .color-button[data-selected='true'] {
+                border-color: rgb(161, 66, 244);
+                transform: scale(1.15);
+            }
+
+            .color-button[data-light='true']:hover {
+                border-color: #000;
+            }
+
+            .color-button[data-light='false']:hover {
+                border-color: #fff;
+            }
+
+            .color-button.default-color {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background-color: #f5f5f5 !important;
+            }
+
+            .color-button.default-color svg {
+                width: 20px;
+                height: 20px;
+                stroke: #5f6368;
+                fill: none;
+                stroke-width: 2;
+            }
+
+            .preview-text {
+                font-size: 12px;
+                color: #9aa0a6;
+                margin-bottom: 16px;
+                text-align: center;
             }
 
             #export-button {
@@ -46,6 +160,20 @@
                 background-color: #1554a8;
             }
 
+            .button-icon {
+                width: 20px;
+                height: 20px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .button-icon svg {
+                width: 100%;
+                height: 100%;
+                fill: white;
+            }
+
             p {
                 font-size: 12px;
                 color: #5f6368;
@@ -56,8 +184,127 @@
     </head>
     <body>
         <h1>Keep to Markdown</h1>
-        <button id="export-button">Export blue notes</button>
-        <p>Click to scrape all blue notes and copy as Markdown to your clipboard.</p>
+
+        <div id="wrong-page" style="display: none; padding: 16px; text-align: center">
+            <p style="margin: 0">This extension only works on <strong>keep.google.com</strong></p>
+        </div>
+
+        <div id="main-content">
+            <div class="help-text">Select which colors to extract:</div>
+
+            <div class="color-grid" id="color-grid">
+                <button
+                    class="color-button default-color"
+                    data-color="Default"
+                    aria-label="Default"
+                    title="Default"
+                    type="button"
+                >
+                    <svg width="24" height="24" viewBox="0 0 24 24" focusable="false">
+                        <path
+                            d="M21.19 21.19l-3.06-3.06-1.43-1.43-8.3-8.3L7 7 2.81 2.81 1.39 4.22l4.25 4.25A8.056 8.056 0 0 0 4.01 13H4c0 4.42 3.58 8 8 8 1.74 0 3.35-.57 4.66-1.51l3.12 3.12 1.41-1.42zM12 19c-3.22 0-5.86-2.55-5.99-5.74l.01-.19c.04-1.14.42-2.25 1.06-3.18l8.16 8.16c-.95.6-2.05.95-3.24.95zm0-14.17l4.25 4.24a6.014 6.014 0 0 1 1.74 4.01l.01.17c-.02.56-.13 1.11-.3 1.62l1.53 1.53c.49-1.03.77-2.18.77-3.4h-.01a7.975 7.975 0 0 0-2.33-5.35L12 2 8.41 5.58 9.83 7 12 4.83z"
+                        />
+                    </svg>
+                </button>
+                <button
+                    class="color-button"
+                    data-color="Coral"
+                    aria-label="Coral"
+                    title="Coral"
+                    type="button"
+                    style="background-color: #faafa8"
+                ></button>
+                <button
+                    class="color-button"
+                    data-color="Peach"
+                    aria-label="Peach"
+                    title="Peach"
+                    type="button"
+                    style="background-color: #f39f76"
+                ></button>
+                <button
+                    class="color-button"
+                    data-color="Sand"
+                    aria-label="Sand"
+                    title="Sand"
+                    type="button"
+                    style="background-color: #fff8b8"
+                ></button>
+                <button
+                    class="color-button"
+                    data-color="Mint"
+                    aria-label="Mint"
+                    title="Mint"
+                    type="button"
+                    style="background-color: #e2f6d3"
+                ></button>
+                <button
+                    class="color-button"
+                    data-color="Sage"
+                    aria-label="Sage"
+                    title="Sage"
+                    type="button"
+                    style="background-color: #b4ddd3"
+                ></button>
+                <button
+                    class="color-button"
+                    data-color="Fog"
+                    aria-label="Fog"
+                    title="Fog"
+                    type="button"
+                    style="background-color: #d4e4ed"
+                ></button>
+                <button
+                    class="color-button"
+                    data-color="Storm"
+                    aria-label="Storm"
+                    title="Storm"
+                    type="button"
+                    style="background-color: #aeccdc"
+                ></button>
+                <button
+                    class="color-button"
+                    data-color="Dusk"
+                    aria-label="Dusk"
+                    title="Dusk"
+                    type="button"
+                    style="background-color: #d3bfdb"
+                ></button>
+                <button
+                    class="color-button"
+                    data-color="Blossom"
+                    aria-label="Blossom"
+                    title="Blossom"
+                    type="button"
+                    style="background-color: #f6e2dd"
+                ></button>
+                <button
+                    class="color-button"
+                    data-color="Clay"
+                    aria-label="Clay"
+                    title="Clay"
+                    type="button"
+                    style="background-color: #e9e3d4"
+                ></button>
+                <button
+                    class="color-button"
+                    data-color="Chalk"
+                    aria-label="Chalk"
+                    title="Chalk"
+                    type="button"
+                    style="background-color: #efeff1"
+                ></button>
+            </div>
+
+            <div class="no-selection-note" id="no-selection-note">No colors selected. We'll export all notes.</div>
+
+            <div class="preview-text" id="preview-text">0 notes found</div>
+
+            <button id="export-button">Export notes</button>
+
+            <p>Click to scrape notes with your selected colors and copy as Markdown to your clipboard.</p>
+        </div>
+
         <script type="module" src="./popup.ts"></script>
     </body>
 </html>

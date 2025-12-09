@@ -1,7 +1,7 @@
 import TurndownService from 'turndown'
 
-import { isBlueBackgroundColor } from './blue-note-detector'
 import { parseKeepDate } from './date-parser'
+import { detectNoteColor, type KeepColor } from './multi-color-detector'
 
 /**
  * Represents a parsed Google Keep note.
@@ -15,8 +15,8 @@ export interface KeepNote {
     createdDate: string
     /** ISO format (YYYY-MM-DD) */
     editedDate: string
-    /** Whether the note has a blue background (#284255) */
-    isBlue: boolean
+    /** The Keep color of the note */
+    color: KeepColor
 }
 
 const turndownService = new TurndownService({
@@ -46,14 +46,14 @@ export function extractSingleNoteData(element: HTMLElement): KeepNote {
 
     const bodyMarkdown = extractBodyToMarkdown(element)
     const { createdDate, editedDate } = extractDates(element)
-    const isBlue = detectBlueNote(element)
+    const color = detectNoteColor(element)
 
     return {
         title: title || 'Untitled',
         body: bodyMarkdown,
         createdDate,
         editedDate,
-        isBlue,
+        color,
     }
 }
 
@@ -167,45 +167,4 @@ function extractDates(element: HTMLElement): {
         createdDate: dates.createdDate || '',
         editedDate: dates.editedDate || '',
     }
-}
-
-/** Detects if a note has a blue background. */
-function detectBlueNote(element: HTMLElement): boolean {
-    // Get the window object that owns this element (works in both browser and JSDOM)
-    const win = element.ownerDocument.defaultView || window
-
-    // Check if the container itself has the blue background
-    const containerBg = win.getComputedStyle(element).backgroundColor
-    if (isBlueBackgroundColor(containerBg)) {
-        return true
-    }
-
-    // Check the first child in case the background is on a child element
-    const firstChild = element.firstElementChild
-    if (firstChild instanceof HTMLElement) {
-        const childBg = win.getComputedStyle(firstChild).backgroundColor
-        if (isBlueBackgroundColor(childBg)) {
-            return true
-        }
-    }
-
-    // Check the parent element (in case the background is on the wrapper)
-    const parent = element.parentElement
-    if (parent instanceof HTMLElement) {
-        const parentBg = win.getComputedStyle(parent).backgroundColor
-        if (isBlueBackgroundColor(parentBg)) {
-            return true
-        }
-
-        // Check the parent's parent as well (nested wrapper case)
-        const grandparent = parent.parentElement
-        if (grandparent instanceof HTMLElement) {
-            const grandparentBg = win.getComputedStyle(grandparent).backgroundColor
-            if (isBlueBackgroundColor(grandparentBg)) {
-                return true
-            }
-        }
-    }
-
-    return false
 }
