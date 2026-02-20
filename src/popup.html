@@ -6,8 +6,8 @@
         <title>Google Keep to Markdown</title>
         <link rel="stylesheet" href="./styles.css" />
     </head>
-    <body class="w-fit max-w-sm p-4 bg-white text-neutral-800 dark:bg-keep-bg-dark dark:text-keep-text-dark">
-        <h1 class="text-base font-semibold mb-4 text-neutral-800 dark:text-keep-text-dark">Keep to Markdown</h1>
+    <body class="w-80 p-5">
+        <h1 class="text-base font-semibold tracking-tight mb-5">Keep to Markdown</h1>
 
         <div id="wrong-page" class="hidden p-4 text-center">
             <p class="m-0">
@@ -17,131 +17,133 @@
         </div>
 
         <div id="main-content">
-            <div class="text-xs text-neutral-700 dark:text-keep-secondary-dark mb-3 leading-relaxed">
-                Select which colors to extract:
+            <div class="text-[11px] font-medium uppercase tracking-widest mb-2.5 fg-secondary">
+                Colors
             </div>
 
-            <div class="grid grid-cols-4 gap-2 mb-4 w-fit" id="color-grid">
-                <button
-                    class="color-button default-color w-8 h-8 rounded-full border-2 border-transparent cursor-pointer transition-transform duration-200 flex items-center justify-center relative hover:border-black dark:hover:border-white bg-neutral-100 dark:bg-neutral-200"
-                    data-color="Default"
-                    aria-label="Default"
-                    title="Default"
-                    type="button"
-                >
-                    <svg width="24" height="24" viewBox="0 0 24 24" focusable="false">
-                        <path
-                            d="M21.19 21.19l-3.06-3.06-1.43-1.43-8.3-8.3L7 7 2.81 2.81 1.39 4.22l4.25 4.25A8.056 8.056 0 0 0 4.01 13H4c0 4.42 3.58 8 8 8 1.74 0 3.35-.57 4.66-1.51l3.12 3.12 1.41-1.42zM12 19c-3.22 0-5.86-2.55-5.99-5.74l.01-.19c.04-1.14.42-2.25 1.06-3.18l8.16 8.16c-.95.6-2.05.95-3.24.95zm0-14.17l4.25 4.24a6.014 6.014 0 0 1 1.74 4.01l.01.17c-.02.56-.13 1.11-.3 1.62l1.53 1.53c.49-1.03.77-2.18.77-3.4h-.01a7.975 7.975 0 0 0-2.33-5.35L12 2 8.41 5.58 9.83 7 12 4.83z"
-                        />
-                    </svg>
-                </button>
-                <button
-                    class="color-button w-8 h-8 rounded-full border-2 border-transparent cursor-pointer transition-transform duration-200 hover:scale-110 dark:hover:border-white"
-                    data-color="Coral"
-                    aria-label="Coral"
-                    title="Coral"
-                    type="button"
-                    style="background-color: #faafa8"
-                ></button>
-                <button
-                    class="color-button w-8 h-8 rounded-full border-2 border-transparent cursor-pointer transition-transform duration-200 hover:scale-110 dark:hover:border-white"
-                    data-color="Peach"
-                    aria-label="Peach"
-                    title="Peach"
-                    type="button"
-                    style="background-color: #f39f76"
-                ></button>
-                <button
-                    class="color-button w-8 h-8 rounded-full border-2 border-transparent cursor-pointer transition-transform duration-200 hover:scale-110 dark:hover:border-white"
-                    data-color="Sand"
-                    aria-label="Sand"
-                    title="Sand"
-                    type="button"
-                    style="background-color: #fff8b8"
-                ></button>
-                <button
-                    class="color-button w-8 h-8 rounded-full border-2 border-transparent cursor-pointer transition-transform duration-200 hover:scale-110 dark:hover:border-white"
-                    data-color="Mint"
-                    aria-label="Mint"
-                    title="Mint"
-                    type="button"
-                    style="background-color: #e2f6d3"
-                ></button>
-                <button
-                    class="color-button w-8 h-8 rounded-full border-2 border-transparent cursor-pointer transition-transform duration-200 hover:scale-110 dark:hover:border-white"
-                    data-color="Sage"
-                    aria-label="Sage"
-                    title="Sage"
-                    type="button"
-                    style="background-color: #b4ddd3"
-                ></button>
-                <button
-                    class="color-button w-8 h-8 rounded-full border-2 border-transparent cursor-pointer transition-transform duration-200 hover:scale-110 dark:hover:border-white"
-                    data-color="Fog"
-                    aria-label="Fog"
-                    title="Fog"
-                    type="button"
-                    style="background-color: #d4e4ed"
-                ></button>
-                <button
-                    class="color-button w-8 h-8 rounded-full border-2 border-transparent cursor-pointer transition-transform duration-200 hover:scale-110 dark:hover:border-white"
-                    data-color="Storm"
-                    aria-label="Storm"
-                    title="Storm"
-                    type="button"
-                    style="background-color: #aeccdc"
-                ></button>
-                <button
-                    class="color-button w-8 h-8 rounded-full border-2 border-transparent cursor-pointer transition-transform duration-200 hover:scale-110 dark:hover:border-white"
-                    data-color="Dusk"
-                    aria-label="Dusk"
-                    title="Dusk"
-                    type="button"
-                    style="background-color: #d3bfdb"
-                ></button>
-                <button
-                    class="color-button w-8 h-8 rounded-full border-2 border-transparent cursor-pointer transition-transform duration-200 hover:scale-110 dark:hover:border-white"
-                    data-color="Blossom"
-                    aria-label="Blossom"
-                    title="Blossom"
-                    type="button"
-                    style="background-color: #f6e2dd"
-                ></button>
-                <button
-                    class="color-button w-8 h-8 rounded-full border-2 border-transparent cursor-pointer transition-transform duration-200 hover:scale-110 dark:hover:border-white"
-                    data-color="Clay"
-                    aria-label="Clay"
-                    title="Clay"
-                    type="button"
-                    style="background-color: #e9e3d4"
-                ></button>
-                <button
-                    class="color-button w-8 h-8 rounded-full border-2 border-transparent cursor-pointer transition-transform duration-200 hover:scale-110 dark:hover:border-white"
-                    data-color="Chalk"
-                    aria-label="Chalk"
-                    title="Chalk"
-                    type="button"
-                    style="background-color: #efeff1"
-                ></button>
+            <div class="color-panel rounded-xl p-3.5 mb-4">
+                <div class="grid grid-cols-4 gap-2.5 w-fit mx-auto" id="color-grid">
+                    <button
+                        class="color-button default-color w-9 h-9 rounded-full cursor-pointer flex items-center justify-center"
+                        data-color="Default"
+                        aria-label="Default"
+                        title="Default"
+                        type="button"
+                    >
+                        <svg width="16" height="16" viewBox="0 0 24 24" focusable="false">
+                            <path
+                                d="M21.19 21.19l-3.06-3.06-1.43-1.43-8.3-8.3L7 7 2.81 2.81 1.39 4.22l4.25 4.25A8.056 8.056 0 0 0 4.01 13H4c0 4.42 3.58 8 8 8 1.74 0 3.35-.57 4.66-1.51l3.12 3.12 1.41-1.42zM12 19c-3.22 0-5.86-2.55-5.99-5.74l.01-.19c.04-1.14.42-2.25 1.06-3.18l8.16 8.16c-.95.6-2.05.95-3.24.95zm0-14.17l4.25 4.24a6.014 6.014 0 0 1 1.74 4.01l.01.17c-.02.56-.13 1.11-.3 1.62l1.53 1.53c.49-1.03.77-2.18.77-3.4h-.01a7.975 7.975 0 0 0-2.33-5.35L12 2 8.41 5.58 9.83 7 12 4.83z"
+                            />
+                        </svg>
+                    </button>
+                    <button
+                        class="color-button w-9 h-9 rounded-full cursor-pointer"
+                        data-color="Coral"
+                        aria-label="Coral"
+                        title="Coral"
+                        type="button"
+                        style="background-color: #faafa8"
+                    ></button>
+                    <button
+                        class="color-button w-9 h-9 rounded-full cursor-pointer"
+                        data-color="Peach"
+                        aria-label="Peach"
+                        title="Peach"
+                        type="button"
+                        style="background-color: #f39f76"
+                    ></button>
+                    <button
+                        class="color-button w-9 h-9 rounded-full cursor-pointer"
+                        data-color="Sand"
+                        aria-label="Sand"
+                        title="Sand"
+                        type="button"
+                        style="background-color: #fff8b8"
+                    ></button>
+                    <button
+                        class="color-button w-9 h-9 rounded-full cursor-pointer"
+                        data-color="Mint"
+                        aria-label="Mint"
+                        title="Mint"
+                        type="button"
+                        style="background-color: #e2f6d3"
+                    ></button>
+                    <button
+                        class="color-button w-9 h-9 rounded-full cursor-pointer"
+                        data-color="Sage"
+                        aria-label="Sage"
+                        title="Sage"
+                        type="button"
+                        style="background-color: #b4ddd3"
+                    ></button>
+                    <button
+                        class="color-button w-9 h-9 rounded-full cursor-pointer"
+                        data-color="Fog"
+                        aria-label="Fog"
+                        title="Fog"
+                        type="button"
+                        style="background-color: #d4e4ed"
+                    ></button>
+                    <button
+                        class="color-button w-9 h-9 rounded-full cursor-pointer"
+                        data-color="Storm"
+                        aria-label="Storm"
+                        title="Storm"
+                        type="button"
+                        style="background-color: #aeccdc"
+                    ></button>
+                    <button
+                        class="color-button w-9 h-9 rounded-full cursor-pointer"
+                        data-color="Dusk"
+                        aria-label="Dusk"
+                        title="Dusk"
+                        type="button"
+                        style="background-color: #d3bfdb"
+                    ></button>
+                    <button
+                        class="color-button w-9 h-9 rounded-full cursor-pointer"
+                        data-color="Blossom"
+                        aria-label="Blossom"
+                        title="Blossom"
+                        type="button"
+                        style="background-color: #f6e2dd"
+                    ></button>
+                    <button
+                        class="color-button w-9 h-9 rounded-full cursor-pointer"
+                        data-color="Clay"
+                        aria-label="Clay"
+                        title="Clay"
+                        type="button"
+                        style="background-color: #e9e3d4"
+                    ></button>
+                    <button
+                        class="color-button w-9 h-9 rounded-full cursor-pointer"
+                        data-color="Chalk"
+                        aria-label="Chalk"
+                        title="Chalk"
+                        type="button"
+                        style="background-color: #efeff1"
+                    ></button>
+                </div>
             </div>
 
-            <div class="hidden text-xs text-neutral-700 dark:text-keep-secondary-dark mb-4 p-2" id="no-selection-note">
-                No colors selected. We'll export all notes.
+            <div class="hidden text-xs mb-3 text-center fg-tertiary" id="no-selection-note">
+                No filter — all notes will be exported
             </div>
 
-            <div class="text-xs text-neutral-600 dark:text-keep-border-dark mb-4 text-center" id="preview-text">
+            <div class="text-sm font-medium mb-4 text-center fg-secondary" id="preview-text">
                 0 notes found
             </div>
 
             <button
                 id="export-button"
-                class="w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 dark:bg-keep-hover-dark dark:hover:bg-keep-hover-light-dark dark:active:bg-keep-active-dark text-white dark:text-blue-400 border-none rounded font-medium text-sm cursor-pointer transition-colors duration-200"
+                class="export-btn w-full py-2.5 px-4 border-none rounded-lg text-sm font-medium cursor-pointer"
             >
                 Export notes
             </button>
 
-            <p class="text-xs text-neutral-600 dark:text-keep-secondary-dark mt-3 leading-relaxed">
-                Click to scrape notes with your selected colors and copy as Markdown to your clipboard.
+            <p class="text-[11px] mt-3 leading-relaxed text-center fg-tertiary">
+                Copies matching notes as Markdown to your clipboard.
             </p>
         </div>
 

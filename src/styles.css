@@ -1,1 +1,119 @@
 @import 'tailwindcss';
+
+/* ── Design Tokens ── */
+:root {
+    --bg: #faf9f6;
+    --surface: #f0eee9;
+    --text: #1c1b18;
+    --text-2: #6e6c67;
+    --text-3: #a3a19c;
+    --border: rgba(0, 0, 0, 0.06);
+    --btn-bg: #1c1b18;
+    --btn-hover: #35342f;
+    --btn-active: #4d4b46;
+    --btn-text: #fff;
+    --ring: #1c1b18;
+    --default-bg: #e8e6e1;
+    --icon: #6e6c67;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #202124;
+        --surface: #292a2d;
+        --text: #e8eaed;
+        --text-2: #9aa0a6;
+        --text-3: #5f6368;
+        --border: rgba(255, 255, 255, 0.1);
+        --btn-bg: #f6c543;
+        --btn-hover: #fad565;
+        --btn-active: #e8b730;
+        --btn-text: #1c1b18;
+        --ring: #dadce0;
+        --default-bg: #35363a;
+        --icon: #9aa0a6;
+    }
+}
+
+/* ── Base ── */
+body {
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ── Color Panel ── */
+.color-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+/* ── Color Buttons ── */
+.color-button {
+    border: 1.5px solid rgba(0, 0, 0, 0.08);
+    outline: none;
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+    .color-button {
+        border-color: rgba(255, 255, 255, 0.12);
+    }
+}
+
+.color-button:hover {
+    transform: scale(1.15);
+    z-index: 1;
+}
+
+.color-button:focus-visible {
+    box-shadow:
+        0 0 0 2px var(--surface),
+        0 0 0 4px var(--ring);
+}
+
+.color-button[data-selected='true'] {
+    transform: scale(1.08);
+    box-shadow:
+        0 0 0 2.5px var(--surface),
+        0 0 0 4px var(--ring);
+}
+
+.color-button[data-selected='true']:hover {
+    transform: scale(1.15);
+}
+
+.color-button.default-color {
+    background: var(--default-bg);
+}
+
+.color-button.default-color svg {
+    fill: var(--icon);
+    width: 16px;
+    height: 16px;
+}
+
+/* ── Export Button ── */
+.export-btn {
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    transition: background 0.15s ease;
+}
+
+.export-btn:hover {
+    background: var(--btn-hover);
+}
+
+.export-btn:active {
+    background: var(--btn-active);
+}
+
+/* ── Token Utilities ── */
+.fg-secondary {
+    color: var(--text-2);
+}
+.fg-tertiary {
+    color: var(--text-3);
+}
