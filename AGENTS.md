@@ -13,6 +13,9 @@ This project uses **TypeScript** for type safety and **Vite** for a modern, inst
   sanitization).
 - **Testing:** [Vitest](https://vitest.dev/) + **JSDOM** (for testing the parser logic against HTML fixtures without a
   browser).
+- **Tooling:** Node and pnpm are pinned in `.mise.toml`. TypeScript stays on `~6.0` until `typescript-eslint` supports
+  TypeScript 7. Import ordering uses `eslint-plugin-import-x` (the maintained fork; the original doesn't support ESLint
+  10).
 
 ## Dev process
 

@@ -1,0 +1,15 @@
+# Supply-chain guardrails (pnpm 11+).
+
+# Skip versions published less than 3 days ago (minutes), against 0-day publish attacks.
+minimumReleaseAge: 4320
+
+# Refuse a package whose publisher trust level dropped since the last resolve (for example, a takeover).
+trustPolicy: no-downgrade
+
+# Vetted trust downgrades: old release lines that predate npm's provenance rollout, published by the canonical
+# maintainer. Pinned to exact versions so a republish re-trips the check.
+#   rollup@2.80.0: matches upstream tag v2.80.0 by the rollup maintainer. Pinned exactly by @crxjs/vite-plugin 3.0.0.
+#   semver@6.3.1: npm/node-semver old major line (transitive). Same approval as Cmdr.
+trustPolicyExclude:
+    - rollup@2.80.0
+    - semver@6.3.1

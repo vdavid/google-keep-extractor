@@ -4,9 +4,12 @@ Thanks for helping out! Here's how to contribute.
 
 ## Development setup
 
-1. `pnpm install` to install dependencies.
-2. `pnpm run dev` to run the build in watch mode. The extension reloads automatically.
-3. Load into Chrome:
+1. `mise install` to get the pinned Node and pnpm versions (see `.mise.toml`).
+2. `pnpm install` to install dependencies. `pnpm-workspace.yaml` holds the supply-chain guardrails: a 3-day minimum
+   release age and a trust policy. Vet a flagged package on npmjs.com before adding it to `trustPolicyExclude`.
+3. `pnpm dev` to run the build in watch mode. The extension reloads automatically. The dev server runs on
+   `127.0.0.1:21847`.
+4. Load into Chrome:
     - Open [chrome://extensions](chrome://extensions).
     - Toggle **Developer mode** in the top right.
     - Click **Load unpacked** (top left).

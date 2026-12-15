@@ -12,3 +12,7 @@ node_modules
 /playwright-report
 /temp.md
 /_ignored
+
+# Ignore OS and agent files
+.DS_Store
+/.claude/worktrees

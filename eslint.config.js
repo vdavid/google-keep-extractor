@@ -3,7 +3,7 @@ import globals from 'globals'
 import prettier from 'eslint-plugin-prettier'
 import prettierConfig from 'eslint-config-prettier'
 import tseslint from 'typescript-eslint'
-import importPlugin from 'eslint-plugin-import'
+import importPlugin from 'eslint-plugin-import-x'
 
 export default [
     {
@@ -19,7 +19,7 @@ export default [
         files: ['**/*.{ts,tsx}'],
         plugins: {
             '@typescript-eslint': tseslint.plugin,
-            import: importPlugin,
+            'import-x': importPlugin,
             prettier,
         },
         languageOptions: {
@@ -53,7 +53,7 @@ export default [
             'no-console': 'warn',
             'prefer-const': 'error',
             // Prettier handles "quotes", "jsx-quotes", "indent", "semi", and "comma-dangle".
-            'import/order': [
+            'import-x/order': [
                 'error',
                 {
                     groups: ['builtin', 'external', 'internal', 'parent', 'sibling', 'index'],

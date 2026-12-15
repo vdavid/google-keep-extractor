@@ -25,9 +25,10 @@ Since this is for personal use, it is not hosted on the Chrome Web Store. You mu
 
 1. `git clone git@github.com:vdavid/google-keep-extractor.git` to clone the repo
 2. `cd google-keep-extractor`
-3. `pnpm install` to install dependencies
-4. `pnpm run build` to build the extension
-5. Load into Chrome:
+3. `mise install` to get the pinned Node and pnpm versions
+4. `pnpm install` to install dependencies
+5. `pnpm build` to build the extension
+6. Load into Chrome:
     - Open Chrome and go to [chrome://extensions](chrome://extensions).
     - Toggle **Developer mode** in the top right.
     - Click **Load unpacked** (top left).
