@@ -3,7 +3,7 @@
     "name": "Google Keep extractor",
     "version": "0.1.0",
     "description": "Scrapes Google Keep notes and converts them to Markdown",
-    "permissions": ["activeTab", "scripting", "storage"],
+    "permissions": ["activeTab", "scripting", "storage", "clipboardWrite"],
     "action": {
         "default_popup": "src/popup.html",
         "default_title": "Export notes",

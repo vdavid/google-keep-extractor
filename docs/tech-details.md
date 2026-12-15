@@ -4,9 +4,11 @@
 
 The extension consists of two parts:
 
-1. **Popup** (popup.html / popup.ts): A simple button that sends a scrape message to the active tab.
-2. **Content script** (content.ts): Injected into keep.google.com. It listens for the message, performs DOM traversal,
-   parsing, and clipboard action.
+1. **Popup** (popup.html / popup.ts): A simple button that sends a scrape message to the active tab, then writes the
+   returned Markdown to the clipboard with `navigator.clipboard.writeText` (needs the `clipboardWrite` permission).
+2. **Content script** (content.ts): Injected into keep.google.com. It listens for the message, performs DOM traversal
+   and parsing, and returns the Markdown. It must not copy by itself: the Keep page has no focus or user gesture while
+   the popup is open, so Chrome silently refuses `execCommand('copy')` there.
 
 ## Tech stack
 

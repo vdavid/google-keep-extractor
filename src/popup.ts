@@ -9,6 +9,7 @@ import { loadSelectedColors, saveSelectedColors } from './utils/color-storage'
 interface ScrapeResponse {
     success: boolean
     notesCount?: number
+    markdown?: string
     error?: string
 }
 
@@ -175,6 +176,14 @@ async function handleExport(): Promise<void> {
         })) as unknown as ScrapeResponse
 
         if (response.success) {
+            try {
+                await navigator.clipboard.writeText(response.markdown ?? '')
+            } catch (error) {
+                // eslint-disable-next-line no-console
+                console.error('Error writing to clipboard:', error)
+                alert(`Couldn't write to the clipboard: ${error instanceof Error ? error.message : String(error)}`)
+                return
+            }
             const count = response.notesCount ?? 0
             const plural = count === 1 ? 'note' : 'notes'
             alert(`${String(count)} ${plural} copied to clipboard!`)

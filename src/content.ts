@@ -36,29 +36,15 @@ function setupScrollListener(): void {
 }
 
 /**
- * Copies text to clipboard using a temporary textarea.
- * Works around content script clipboard restrictions.
- */
-function copyToClipboard(text: string): void {
-    const textarea = document.createElement('textarea')
-    textarea.value = text
-    textarea.style.position = 'fixed'
-    textarea.style.opacity = '0'
-    document.body.appendChild(textarea)
-    textarea.select()
-    // eslint-disable-next-line @typescript-eslint/no-deprecated
-    document.execCommand('copy')
-    document.body.removeChild(textarea)
-}
-
-/**
  * Listens for messages from the popup and handles note scraping or counting.
+ * Scraping returns the Markdown; the popup writes it to the clipboard, because the Keep page has
+ * no focus or user gesture while the popup is open, so Chrome refuses a copy from here.
  */
 chrome.runtime.onMessage.addListener(
     (
         request: { action: string; selectedColors?: string[] },
         _sender: chrome.runtime.MessageSender,
-        sendResponse: (response: { success: boolean; notesCount?: number; error?: string }) => void,
+        sendResponse: (response: { success: boolean; notesCount?: number; markdown?: string; error?: string }) => void,
     ) => {
         // eslint-disable-next-line no-console
         console.log('Content script received message:', request)
@@ -72,18 +58,10 @@ chrome.runtime.onMessage.addListener(
                 const noteElements = findNotesByColors(selectedColors)
                 const notes: KeepNote[] = noteElements.map((el) => extractSingleNoteData(el))
 
-                const markdown = formatNotesAsMarkdown(notes)
-
-                // eslint-disable-next-line no-console
-                console.log('Copying to clipboard:', markdown.length, 'characters')
-
-                copyToClipboard(markdown)
-
-                // eslint-disable-next-line no-console
-                console.log('Successfully copied to clipboard')
                 sendResponse({
                     success: true,
                     notesCount: notes.length,
+                    markdown: formatNotesAsMarkdown(notes),
                 })
             } catch (error) {
                 // eslint-disable-next-line no-console
